@@ -11,4 +11,4 @@ export const SFX={
  tick:()=>tone(1250,.04,'square',.035),
  out:()=>{tone(420,.5,'triangle',.1,0,110)},
  fan:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,.22,'square',.04,i*.09))};
-export const toggleMuted=()=>(muted=!muted);
+export const setMuted=v=>{muted=!!v};

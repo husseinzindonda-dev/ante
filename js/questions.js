@@ -1,47 +1,141 @@
-// Daily question set. Each question: [prompt, accepted answers (lowercase, no spaces), fun fact].
-// Questions run easy to hard within each category.
-export const CATEGORIES=[
- {t:'Science & Nature',s:'Science',c:'#22b35e',k:'#fff',q:[
-  ['What do you call an animal that eats both plants and meat?',['omnivore'],'Humans, bears and pigs are all omnivores.'],
-  ['What is the longest bone in the human body?',['femur','thighbone'],'The femur makes up roughly a quarter of your height.'],
-  ['Which element has atomic number 1?',['hydrogen'],'Hydrogen makes up about three quarters of the ordinary matter in the universe by mass.'],
-  ['What is the chemical symbol for gold?',['au'],'Au comes from aurum, the Latin word for gold.'],
-  ['Which gas makes up most of Earth\u2019s atmosphere?',['nitrogen'],'Air is about 78% nitrogen and only about 21% oxygen.'],
-  ['Which organ in your body produces insulin?',['pancreas'],'Insulin was first used to treat a patient in 1922.']]},
- {t:'Movies & TV',s:'Movies',c:'#ff5ca8',k:'#fff',q:[
-  ['Which TV series is built around the Iron Throne?',['gameofthrones'],'The show is based on George R. R. Martin\u2019s A Song of Ice and Fire novels.'],
-  ['Who played Jack in Titanic? Surname is fine.',['dicaprio','leonardodicaprio'],'DiCaprio won his first Oscar in 2016, for The Revenant.'],
-  ['What is the name of the hidden African nation in Black Panther?',['wakanda'],'Black Panther was the first superhero film nominated for Best Picture.'],
-  ['Who directed Jurassic Park? Surname is fine.',['spielberg','stevenspielberg'],'The film was adapted from Michael Crichton\u2019s 1990 novel.'],
-  ['In Breaking Bad, what alias does Walter White use?',['heisenberg'],'The alias nods to physicist Werner Heisenberg and his uncertainty principle.'],
-  ['Which South Korean film won Best Picture at the 2020 Oscars?',['parasite'],'Parasite was the first non-English-language film to win Best Picture.']]},
- {t:'Music',s:'Music',c:'#7b5cff',k:'#fff',q:[
-  ['Which band released the album Abbey Road?',['beatles','thebeatles'],'The cover was shot on the zebra crossing outside Abbey Road Studios in London.'],
-  ['Which country did ABBA come from?',['sweden'],'ABBA won Eurovision in 1974 with Waterloo.'],
-  ['Which pop star was born Stefani Germanotta?',['ladygaga','gaga'],'Her stage name is often linked to the Queen song Radio Ga Ga.'],
-  ['Which Nigerian artist released Essence featuring Tems?',['wizkid'],'Essence appeared on Wizkid\u2019s 2020 album Made in Lagos.'],
-  ['What is the musical term for gradually getting louder?',['crescendo'],'The opposite, gradually getting softer, is a diminuendo.'],
-  ['In which city was Mozart born?',['salzburg'],'Mozart was composing music by the age of five.']]},
- {t:'Sports & Leisure',s:'Sports',c:'#ff8a1f',k:'#fff',q:[
-  ['How many points is a touchdown worth in American football?',['six','6'],'The kick after a touchdown adds one more point.'],
-  ['Which country has won the most FIFA World Cups?',['brazil'],'Brazil has five titles and is the only team to play in every World Cup.'],
-  ['Which city hosted the 2016 Summer Olympics?',['riodejaneiro','rio'],'Rio 2016 was the first Olympics held in South America.'],
-  ['In chess, which piece can only move diagonally?',['bishop'],'Each player starts with two bishops, one on light squares and one on dark.'],
-  ['Which man has won the most Grand Slam singles titles in tennis? Surname is fine.',['djokovic','novakdjokovic'],'Djokovic won his 24th major at the 2023 US Open.'],
-  ['In bowling, what are three strikes in a row called?',['turkey'],'A perfect game is 12 strikes in a row, worth 300 points.']]},
- {t:'Geography',s:'Geography',c:'#2f8cff',k:'#fff',q:[
-  ['Mount Kilimanjaro is in which country?',['tanzania'],'At about 5,895 m, it is the tallest freestanding mountain on Earth.'],
-  ['What is the capital of Mexico?',['mexicocity','ciudaddemexico','cdmx'],'It sits on the old lakebed where the Aztecs built Tenochtitlan.'],
-  ['What is the capital of Australia?',['canberra'],'Canberra was chosen as a compromise between rivals Sydney and Melbourne.'],
-  ['Which strait separates Spain from Morocco?',['gibraltar','straitofgibraltar'],'At its narrowest, the strait is only about 14 km wide.'],
-  ['Which river flows through Baghdad?',['tigris'],'The Tigris and Euphrates frame Mesopotamia, home of some of the earliest cities.'],
-  ['Which country spans the most time zones, counting its overseas territories?',['france'],'Counting its territories, France covers 12 time zones.']]},
- {t:'Words',s:'Words',c:'#ffd23f',k:'#141217',q:[
-  ['Which punctuation mark appears in contractions like \u201Cdon\u2019t\u201D?',['apostrophe'],'In a contraction, the apostrophe marks the missing letters.'],
-  ['Name a synonym for \u201Cbrave\u201D that starts with V.',['valiant','valorous'],'Valiant comes from the Old French vaillant, meaning worthy.'],
-  ['What is the collective noun for a group of crows?',['murder'],'Owls come in a parliament, and ferrets in a business.'],
-  ['Name an antonym of \u201Cverbose\u201D.',['concise','terse','succinct','brief','laconic'],'Laconic comes from Laconia, the region around Sparta, famous for blunt replies.'],
-  ['What is the word for an extreme fear of spiders?',['arachnophobia'],'It comes from the Greek arachne, meaning spider.'],
-  ['Which word means happening every two years?',['biennial'],'Not to be confused with biannual, which means twice a year.']]}
+// Question bank. Each category has three tiers: e (easy), m (medium), h (hard).
+// Each question: [prompt, accepted answers (lowercase letters and digits only), fun fact].
+// A daily game takes two questions from each tier, so it runs easy to hard.
+// To add questions, append to a tier. Keep answers normalized: no spaces, no punctuation.
+
+export const BANK = [
+  { t: 'Science & Nature', s: 'Science', c: '#22b35e', k: '#fff',
+    e: [
+      ['What do you call an animal that eats both plants and meat?', ['omnivore'], 'Humans, bears and pigs are all omnivores.'],
+      ['What is the longest bone in the human body?', ['femur', 'thighbone'], 'The femur makes up roughly a quarter of your height.'],
+      ['Which planet is known as the Red Planet?', ['mars'], 'Mars looks red because its surface is rich in iron oxide, essentially rust.'],
+      ['What sweet substance do bees make from flower nectar?', ['honey'], 'A single worker bee makes only about a twelfth of a teaspoon of honey in its life.'],
+      ['Which gas do plants take in from the air to make their food?', ['carbondioxide', 'co2'], 'Plants turn carbon dioxide and water into sugar using sunlight, and release oxygen.'],
+    ],
+    m: [
+      ['Which element has atomic number 1?', ['hydrogen'], 'Hydrogen makes up about three quarters of the ordinary matter in the universe by mass.'],
+      ['What is the chemical symbol for gold?', ['au'], 'Au comes from aurum, the Latin word for gold.'],
+      ['Which gas makes up most of Earth’s atmosphere?', ['nitrogen'], 'Air is about 78% nitrogen and only about 21% oxygen.'],
+      ['What is the hardest natural substance on Earth?', ['diamond', 'diamonds'], 'Diamond is pure carbon, the same element as the graphite in a pencil.'],
+      ['How many bones are in the adult human body?', ['206', 'twohundredsix', 'twohundredandsix'], 'Babies are born with around 270 bones; many fuse as they grow.'],
+    ],
+    h: [
+      ['Which organ in your body produces insulin?', ['pancreas'], 'Insulin was first used to treat a patient in 1922.'],
+      ['Which element is the most abundant in Earth’s crust by mass?', ['oxygen'], 'Oxygen makes up nearly half of Earth’s crust, mostly locked inside rocks.'],
+      ['Which scientist set out the three laws of motion? Surname is fine.', ['newton', 'isaacnewton'], 'He published them in 1687 in his book Principia.'],
+      ['What is the chemical symbol for sodium?', ['na'], 'Na comes from natrium, its Latin name.'],
+      ['Which planet has the shortest year in our solar system?', ['mercury'], 'Mercury orbits the Sun in about 88 Earth days.'],
+    ] },
+  { t: 'Movies & TV', s: 'Movies', c: '#ff5ca8', k: '#fff',
+    e: [
+      ['Which TV series is built around the Iron Throne?', ['gameofthrones'], 'The show is based on George R. R. Martin’s A Song of Ice and Fire novels.'],
+      ['Who played Jack in Titanic? Surname is fine.', ['dicaprio', 'leonardodicaprio'], 'DiCaprio won his first Oscar in 2016, for The Revenant.'],
+      ['Which wizarding school does Harry Potter attend?', ['hogwarts'], 'In the books, Hogwarts sits in the Scottish Highlands.'],
+      ['Name the green ogre who lives in a swamp.', ['shrek'], 'Shrek won the first ever Oscar for Best Animated Feature.'],
+      ['Which sitcom follows Ross, Rachel and Joey at Central Perk?', ['friends'], 'Friends ran for ten seasons, from 1994 to 2004.'],
+    ],
+    m: [
+      ['What is the name of the hidden African nation in Black Panther?', ['wakanda'], 'Black Panther was the first superhero film nominated for Best Picture.'],
+      ['Who directed Jurassic Park? Surname is fine.', ['spielberg', 'stevenspielberg'], 'The film was adapted from Michael Crichton’s 1990 novel.'],
+      ['In Breaking Bad, what alias does Walter White use?', ['heisenberg'], 'The alias nods to physicist Werner Heisenberg and his uncertainty principle.'],
+      ['Which series follows a group of kids in Hawkins, Indiana?', ['strangerthings'], 'The show is set in the 1980s and leans on the films of that decade.'],
+      ['In The Matrix, what colour is the pill Neo takes?', ['red'], 'The blue pill would have sent him back to his ordinary life.'],
+    ],
+    h: [
+      ['Which South Korean film won Best Picture at the 2020 Oscars?', ['parasite'], 'Parasite was the first non-English-language film to win Best Picture.'],
+      ['Who directed Pulp Fiction? Surname is fine.', ['tarantino', 'quentintarantino'], 'Pulp Fiction won the Palme d’Or at Cannes in 1994.'],
+      ['Which film won 11 Oscars in 1998, tying the record set by Ben-Hur?', ['titanic'], 'The Lord of the Rings: The Return of the King later tied the record too.'],
+      ['What is the paper company in the US version of The Office?', ['dundermifflin'], 'Its Scranton branch is in Pennsylvania.'],
+      ['Which 1942 film features the line “Here’s looking at you, kid”?', ['casablanca'], 'Casablanca won Best Picture at the 1944 Academy Awards.'],
+    ] },
+  { t: 'Music', s: 'Music', c: '#7b5cff', k: '#fff',
+    e: [
+      ['Which band released the album Abbey Road?', ['beatles', 'thebeatles'], 'The cover was shot on the zebra crossing outside Abbey Road Studios in London.'],
+      ['Which country did ABBA come from?', ['sweden'], 'ABBA won Eurovision in 1974 with Waterloo.'],
+      ['Which instrument has 88 keys?', ['piano'], 'The 88-key standard dates back to the 1880s.'],
+      ['How many strings does a standard guitar have?', ['six', '6'], 'Standard tuning, low to high, is E A D G B E.'],
+      ['Who is known as the King of Pop? Surname is fine.', ['jackson', 'michaeljackson'], 'Thriller is often called the best-selling album of all time.'],
+    ],
+    m: [
+      ['Which pop star was born Stefani Germanotta?', ['ladygaga', 'gaga'], 'Her stage name is often linked to the Queen song Radio Ga Ga.'],
+      ['Which Nigerian artist released Essence featuring Tems?', ['wizkid'], 'Essence appeared on Wizkid’s 2020 album Made in Lagos.'],
+      ['What is the musical term for gradually getting louder?', ['crescendo'], 'The opposite, gradually getting softer, is a diminuendo.'],
+      ['Which genre was born in the Bronx in the 1970s?', ['hiphop', 'rap'], 'A 1973 party thrown by DJ Kool Herc is often called its birthplace.'],
+      ['Name the Jamaican legend who sang One Love. Surname is fine.', ['marley', 'bobmarley'], 'In 1999 the BBC named One Love its song of the millennium.'],
+    ],
+    h: [
+      ['In which city was Mozart born?', ['salzburg'], 'Mozart was composing music by the age of five.'],
+      ['Which composer wrote The Four Seasons? Surname is fine.', ['vivaldi', 'antoniovivaldi'], 'Each of the four concertos comes with a sonnet describing its season.'],
+      ['Which Zimbabwean musician is known as the Lion of Zimbabwe? Surname is fine.', ['mapfumo', 'thomasmapfumo'], 'His chimurenga music adapted mbira patterns for the electric guitar.'],
+      ['Which Italian tempo marking means slow and stately?', ['adagio', 'largo', 'lento', 'grave'], 'Allegro, by contrast, means fast and lively.'],
+      ['How many symphonies did Beethoven complete?', ['nine', '9'], 'He was almost completely deaf when his Ninth premiered in 1824.'],
+    ] },
+  { t: 'Sports & Leisure', s: 'Sports', c: '#ff8a1f', k: '#fff',
+    e: [
+      ['How many points is a touchdown worth in American football?', ['six', '6'], 'The kick after a touchdown adds one more point.'],
+      ['Which country has won the most FIFA World Cups?', ['brazil'], 'Brazil has five titles and is the only team to play in every World Cup.'],
+      ['In which sport would you perform a slam dunk?', ['basketball'], 'Dunking was banned in US college basketball from 1967 to 1976.'],
+      ['How many rings are on the Olympic flag?', ['five', '5'], 'The rings were designed in 1913 by Pierre de Coubertin, founder of the modern Games.'],
+      ['How many players does a soccer team have on the field?', ['eleven', '11'], 'That count includes the goalkeeper.'],
+    ],
+    m: [
+      ['Which city hosted the 2016 Summer Olympics?', ['riodejaneiro', 'rio'], 'Rio 2016 was the first Olympics held in South America.'],
+      ['In chess, which piece can only move diagonally?', ['bishop'], 'Each player starts with two bishops, one on light squares and one on dark.'],
+      ['In golf, what is a score of one under par called?', ['birdie'], 'Two under is an eagle, and three under is an albatross.'],
+      ['Which city hosts the Wimbledon tennis championships?', ['london'], 'Wimbledon is the oldest tennis tournament in the world, first held in 1877.'],
+      ['In which sport is the Stanley Cup awarded?', ['hockey', 'icehockey'], 'The trophy was donated in 1892 by Lord Stanley, then Governor General of Canada.'],
+    ],
+    h: [
+      ['Which man has won the most Grand Slam singles titles in tennis? Surname is fine.', ['djokovic', 'novakdjokovic'], 'Djokovic won his 24th major at the 2023 US Open.'],
+      ['In bowling, what are three strikes in a row called?', ['turkey'], 'A perfect game is 12 strikes in a row, worth 300 points.'],
+      ['How long is a marathon in whole kilometres, rounded down?', ['42', 'fortytwo'], 'The 42.195 km distance comes from the course of the 1908 London Olympics.'],
+      ['Which country won the first FIFA World Cup in 1930?', ['uruguay'], 'Uruguay also hosted that first tournament.'],
+      ['In cricket, how many balls are in a standard over?', ['six', '6'], 'Australia used eight-ball overs until 1979.'],
+    ] },
+  { t: 'Geography', s: 'Geography', c: '#2f8cff', k: '#fff',
+    e: [
+      ['Mount Kilimanjaro is in which country?', ['tanzania'], 'At about 5,895 m, it is the tallest freestanding mountain on Earth.'],
+      ['What is the capital of Japan?', ['tokyo'], 'Tokyo was called Edo until 1868.'],
+      ['What is the largest ocean on Earth?', ['pacific', 'pacificocean'], 'The Pacific covers about a third of Earth’s surface.'],
+      ['What is the longest river in Africa?', ['nile', 'thenile'], 'The Nile flows north and empties into the Mediterranean Sea.'],
+      ['Victoria Falls lies between Zambia and which country?', ['zimbabwe'], 'Its local name, Mosi-oa-Tunya, means the smoke that thunders.'],
+    ],
+    m: [
+      ['What is the capital of Mexico?', ['mexicocity', 'ciudaddemexico', 'cdmx'], 'It sits on the old lakebed where the Aztecs built Tenochtitlan.'],
+      ['What is the capital of Australia?', ['canberra'], 'Canberra was chosen as a compromise between rivals Sydney and Melbourne.'],
+      ['Which strait separates Spain from Morocco?', ['gibraltar', 'straitofgibraltar'], 'At its narrowest, the strait is only about 14 km wide.'],
+      ['What is the capital of Canada?', ['ottawa'], 'Queen Victoria chose Ottawa as the capital in 1857.'],
+      ['Which African country has the most people?', ['nigeria'], 'More than 200 million people live in Nigeria.'],
+    ],
+    h: [
+      ['Which river flows through Baghdad?', ['tigris'], 'The Tigris and Euphrates frame Mesopotamia, home of some of the earliest cities.'],
+      ['Which country spans the most time zones, counting its overseas territories?', ['france'], 'Counting its territories, France covers 12 time zones.'],
+      ['What is the capital of Kazakhstan?', ['astana'], 'The city was called Nur-Sultan from 2019 to 2022.'],
+      ['Which desert is the driest non-polar place on Earth?', ['atacama'], 'Some weather stations in the Atacama have never recorded rain.'],
+      ['Lake Titicaca sits on the border of Peru and which country?', ['bolivia'], 'At about 3,800 m, it is one of the highest navigable lakes in the world.'],
+    ] },
+  { t: 'Words', s: 'Words', c: '#ffd23f', k: '#141217',
+    e: [
+      ['Which punctuation mark appears in contractions like “don’t”?', ['apostrophe'], 'In a contraction, the apostrophe marks the missing letters.'],
+      ['What is the plural of “mouse”?', ['mice'], 'For computer mice, both “mice” and “mouses” are used.'],
+      ['What is the opposite of “ancient”?', ['modern', 'new', 'young'], 'Ancient comes from the Latin ante, meaning before. Like this game.'],
+      ['Name a synonym for “brave” that starts with V.', ['valiant', 'valorous'], 'Valiant comes from the Old French vaillant, meaning worthy.'],
+      ['Name a synonym for “happy” that starts with J.', ['joyful', 'jolly', 'jubilant', 'joyous'], 'Jubilant comes from the Latin jubilare, to shout for joy.'],
+    ],
+    m: [
+      ['What is the collective noun for a group of crows?', ['murder'], 'Owls come in a parliament, and ferrets in a business.'],
+      ['Name an antonym of “verbose”.', ['concise', 'terse', 'succinct', 'brief', 'laconic'], 'Laconic comes from Laconia, the region around Sparta, famous for blunt replies.'],
+      ['What do you call a word that reads the same backwards, like “level”?', ['palindrome'], 'Palindrome comes from Greek words meaning running back again.'],
+      ['What do you call a word formed from initials and said as a word, like NASA?', ['acronym'], 'NASA stands for National Aeronautics and Space Administration.'],
+      ['Name a five-letter synonym for “big”.', ['large', 'giant', 'grand', 'great', 'ample', 'hefty', 'bulky', 'jumbo'], 'Jumbo became a word for big thanks to a famous 19th-century circus elephant.'],
+    ],
+    h: [
+      ['What is the word for an extreme fear of spiders?', ['arachnophobia'], 'It comes from the Greek arachne, meaning spider.'],
+      ['Which word means happening every two years?', ['biennial'], 'Not to be confused with biannual, which means twice a year.'],
+      ['What is the term for a word that imitates a sound, like “buzz”?', ['onomatopoeia'], 'It comes from Greek words meaning making a name.'],
+      ['What is the name for the dot over a lowercase i or j?', ['tittle'], 'Typographers still use the word today.'],
+      ['What is a sentence that uses every letter of the alphabet called?', ['pangram'], 'The quick brown fox jumps over the lazy dog is the best-known example.'],
+    ] },
 ];
-export const LEVELS=['Easy','Easy','Medium','Medium','Hard','Hard'];
+
+export const LEVELS = ['Easy', 'Easy', 'Medium', 'Medium', 'Hard', 'Hard'];

@@ -3,43 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ante prototype</title>
+<title>Ante</title>
+<meta name="description" content="A daily trivia game where you bet on what you know.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header class="bar-top">
+  <button class="icon" id="open-help" aria-label="How to play">?</button>
+  <h1>Ante</h1>
+  <div class="icons">
+    <button class="icon" id="open-stats" aria-label="Statistics"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+    <button class="icon" id="open-settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 <div class="wrap">
-  <main>
-    <div class="top">
-      <div class="logo"><div><h1>Ante</h1><div class="meta">Daily #142 · Thursday · 6 categories, 36 questions, 30 seconds each</div></div></div>
-      <div class="tr"><button class="snd" id="cb" aria-pressed="false">Colorblind</button><button class="snd" id="snd" aria-pressed="true">Sound on</button><div class="box score"><b id="score">0</b><small>of 1,260</small></div></div>
-    </div>
-    <div class="cats" id="cats"></div>
-    <section class="box board" id="game" aria-live="polite"></section>
-  </main>
-  <aside>
-    <div class="box panel">
-      <h3>How to play</h3>
-      <ol class="steps">
-        <li><b style="background:#2f8cff;color:#fff">1</b><span>Before each category, bet a chip from 6 to 1. Each chip can be used once.</span></li>
-        <li><b style="background:#ff5ca8;color:#fff">2</b><span>30 seconds per question, unlimited guesses. Questions get harder as the category goes on.</span></li>
-        <li><b style="background:#ffd23f">3</b><span>Right on the first guess scores 10, the second 7, later 5. Your chip multiplies it. One hint a day halves the points.</span></li>
-      </ol>
-      <div class="legend"><span><i style="background:var(--g)"></i>right spot</span><span><i style="background:var(--y)"></i>in the word</span><span><i style="background:var(--x)"></i>not in it</span></div>
-      <div class="week"><span class="hint">This week gets harder each day</span><div class="wk" id="wk"></div></div>
-    </div>
-    <div class="box panel">
-      <h3>Your stats</h3>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="box panel">
-      <h3>League: Branford Trivia</h3>
-      <div class="lg"><span class="hint">Invite code ANTE-7KQ2</span><button class="ghost sm" id="inv">Copy invite</button></div>
-      <table><tbody id="lb"></tbody></table>
-      <p class="note">League, friends and stats are sample data for this prototype.</p>
-    </div>
-  </aside>
+  <nav class="modes" aria-label="Game mode">
+    <button class="mode" id="mode-daily" aria-pressed="true">Daily</button>
+    <button class="mode" id="mode-endless" aria-pressed="false">Endless</button>
+    <div class="score"><b id="score">0</b><small>of 1,260</small></div>
+  </nav>
+  <div class="cats" id="cats"></div>
+  <section class="box board" id="game" aria-live="polite"></section>
+</div>
+<div class="overlay" id="overlay" hidden>
+  <div class="box modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="icon close" id="close-modal" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
 </div>
 <script type="module" src="js/main.js"></script>
 </body>
